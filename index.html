@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Climate Research</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      
+    }
+
+    .box {
+      width: 400px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: white;
+      border: 1px solid gray;
+    }
+
+    h1, h2 {
+      color: green;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+
+    .gender input {
+      width: auto;
+    }
+
+    .gender label {
+      display: inline;
+    }
+
+    button {
+      margin-top: 15px;
+      background-color: green;
+      color: white;
+      border: none;
+    }
+
+    #loginPage, #home {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Climate Research</h1>
+
+  <div class="box" id="registration">
+    <h2>Registration Form</h2>
+
+    <form onsubmit="register(); return false;">
+      <label>First Name</label>
+      <input type="text" id="name" required>
+
+      <label>Last Name</label>
+      <input type="text" required>
+
+      <label>Email Address</label>
+      <input type="email" id="email" required>
+
+      <label>Phone Number</label>
+      <input type="tel" required>
+
+      <label>Gender</label>
+      <div class="gender">
+        <input type="radio" name="gender" required>
+        <label>Male</label>
+
+        <input type="radio" name="gender">
+        <label>Female</label>
+
+        <input type="radio" name="gender">
+        <label>Other</label>
+      </div>
+
+      <label>Residential City</label>
+      <select required>
+        <option value="">Select a city</option>
+        <option>Nairobi</option>
+        <option>Mombasa</option>
+        <option>Kisumu</option>
+        <option>Nakuru</option>
+        <option>Eldoret</option>
+      </select>
+
+      <label>Password</label>
+      <input type="text" id="password" required>
+
+      <label>Confirm Password</label>
+      <input type="text" id="confirmPassword" required>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <div class="box" id="loginPage">
+    <h2>Login Form</h2>
+
+    <form onsubmit="loginMember(); return false;">
+      <label>Email Address</label>
+      <input type="email" id="loginEmail" required>
+
+      <label>Password</label>
+      <input type="text" id="loginPassword" required>
+
+      <button type="submit">Log In</button>
+    </form>
+  </div>
+
+  <div class="box" id="home">
+    <h2 id="welcome">Welcome!</h2>
+
+    <h3>About the Research Project</h3>
+    <p>
+      This project collects information about weather, rainfall and temperature.
+      The research helps people understand climate change and protect the
+      environment.
+    </p>
+
+    <button onclick="logout()">Log Out</button>
+  </div>
+
+  <script>
+    let userName, userEmail, userPassword;
+
+    function register() {
+      if (document.getElementById("password").value !=
+          document.getElementById("confirmPassword").value) {
+        alert("Passwords do not match");
+        return;
+      }
+
+      userName = document.getElementById("name").value;
+      userEmail = document.getElementById("email").value;
+      userPassword = document.getElementById("password").value;
+      document.getElementById("registration").style.display = "none";
+      document.getElementById("loginPage").style.display = "block";
+      alert("Registration successful");
+    }
+
+    function loginMember() {
+      if (document.getElementById("loginEmail").value == userEmail &&
+          document.getElementById("loginPassword").value == userPassword) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("home").style.display = "block";
+        document.getElementById("welcome").innerHTML = "Welcome " + userName + "!";
+      } else {
+        alert("Incorrect email or password");
+      }
+    }
+
+    function logout() {
+      document.getElementById("home").style.display = "none";
+      document.getElementById("loginPage").style.display = "block";
+    }
+  </script>
+</body>
+</html>
